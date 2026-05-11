@@ -32,8 +32,8 @@ Lower `val_bpb` indicates better validation performance.
 Each experiment must run under the same resource constraints:
 
 ```text
-training budget: 5 minutes wall-clock training time
-hard timeout: 10 minutes total runtime
+fixed wall-clock training budget: 180 seconds per experiment
+hard timeout: 10 minutes
 device: one local GPU, Apple Silicon MPS device, or CPU if no accelerator is available
 soft memory limit: 8 GB
 no external API calls during training
