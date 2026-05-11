@@ -6,7 +6,6 @@ Dataset: `karpathy/tinystories-gpt4-clean`
 Primary metric: validation bits per byte (`val_bpb`)  
 Goal: minimize `val_bpb`
 
----
 
 ## 1. Research Problem and Scope
 
@@ -53,7 +52,6 @@ This project is suitable because it has:
 
 The agent can therefore conduct meaningful autonomous experimentation while remaining constrained by a stable evaluation protocol.
 
----
 
 ## 2. File Structure and Boundaries
 
@@ -136,7 +134,7 @@ The agent must not:
 
 The purpose of these boundaries is to separate fixed infrastructure from editable experimental code. This allows autonomous experimentation while preserving comparability across runs.
 
----
+
 
 ## 3. Setup
 
@@ -165,8 +163,6 @@ The initial `results.tsv` header must be:
 commit	val_bpb	memory_gb	params_M	steps	status	complexity_delta	description
 ```
 
----
-
 ## 4. Output Format
 
 At the end of each successful experiment, `train.py` must print the following lines:
@@ -187,7 +183,6 @@ The agent should extract the result using:
 grep "^val_bpb:\|^peak_memory_mb:\|^num_params_M:\|^num_steps:" run.log
 ```
 
----
 
 ## 5. Logging
 
@@ -212,7 +207,6 @@ Column definitions:
 
 The agent must not delete previous rows. Failed experiments must also be logged.
 
----
 
 ## 6. Simplicity Criterion
 
@@ -238,7 +232,6 @@ crash or timeout: discard unless caused by a trivial fixable error
 
 A small performance gain is not worth keeping if it requires fragile, unreadable, or highly specialized code.
 
----
 
 ## 7. Experiment Loop
 
@@ -351,7 +344,6 @@ Append one row to `results.tsv`.
 
 Continue the loop unless a human stop-and-check point has been reached.
 
----
 
 ## 8. Human Stop-and-Check Points
 
@@ -427,7 +419,6 @@ final run is reproducible, code is understandable, and generated samples are qua
 
 If the check fails, do not merge. Return to the best reproducible commit.
 
----
 
 ## 9. Full Autonomy versus Human-in-the-Loop Oversight
 
